@@ -1,0 +1,24 @@
+{
+  "name": "1rmscore",
+  "version": "0.1.0",
+  "description": "Estimate one-rep max from completed lifting sets using seven formulas.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": ["index.mjs", "index.d.ts"],
+  "engines": { "node": ">=22.12" },
+  "keywords": ["1rm", "one-rep-max", "strength-training", "workout-log"],
+  "homepage": "https://1rmscore.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiankn/1rmscore-js.git"
+  },
+  "bugs": { "url": "https://github.com/jiankn/1rmscore-js/issues" },
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

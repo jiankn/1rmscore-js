@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JavaScript API for estimating one-rep max from workout sets, with formulas and a batch example.">
+  <link rel="canonical" href="https://jiankn.github.io/1rmscore-js/">
+  <title>1RM Score JavaScript API</title>
+  <style>
+    body { margin: 0 auto; padding: 1.5rem 1rem 3rem; max-width: 46rem; font: 1rem/1.6 system-ui, sans-serif; }
+    pre { padding: 1rem; background: #f3f5f8; overflow: auto; }
+    dt { font-weight: 650; }
+    dd { margin: 0 0 0.75rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>1RM Score JavaScript API</h1>
+  <p>Estimate one-rep max from the load and number of reps in a completed set. Each calculation runs locally and returns the result in the unit you pass in.</p>
+  <p>Try a set in the <a href="https://1rmscore.com/">1RM Score calculator</a> before integrating it into a training log.</p>
+
+  <h2>Install and estimate a set</h2>
+  <pre><code>npm install 1rmscore</code></pre>
+  <pre><code>import { estimate1RM } from '1rmscore';
+
+const result = estimate1RM(100, 5, 'kg', 'Epley');
+console.log(result?.value.toFixed(1)); // 116.7</code></pre>
+  <dl>
+    <dt><code>estimate1RM(weight, reps, unit, formula)</code></dt>
+    <dd>Returns the chosen estimate, the low and high formula outputs, and all seven named estimates. The defaults are pounds and the median of the seven formulas.</dd>
+    <dt><code>logEstimate(weightKg, reps)</code></dt>
+    <dd>Returns the average of Epley and Brzycki as a single value in kilograms.</dd>
+    <dt><code>FORMULAS</code></dt>
+    <dd>The accepted choices are Consensus Median, Epley, Brzycki, Lombardi, Mayhew, O'Conner, Wathan, and Lander.</dd>
+  </dl>
+  <p>Valid inputs use 1 to 30 whole reps and a positive load up to 900 kg or 2,000 lb. A single rep returns the input load. Invalid sets return <code>null</code>. The spread describes variation between formulas, and that variation can grow for high rep counts.</p>
+
+  <h2>Process several sessions</h2>
+  <pre><code>import { logEstimate } from '1rmscore';
+
+const sessions = [
+  { date: '2026-11-20', weightKg: 100, reps: 5 },
+  { date: '2026-11-27', weightKg: 105, reps: 4 },
+];
+const series = sessions.flatMap(({ date, weightKg, reps }) => {
+  const estimated1RM = logEstimate(weightKg, reps);
+  return estimated1RM === null ? [] : [{ date, estimated1RM }];
+});</code></pre>
+  <p><a href="https://github.com/jiankn/1rmscore-js">Source and issue tracker</a></p>
+</main>
+</body>
+</html>
