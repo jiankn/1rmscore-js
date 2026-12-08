@@ -46,6 +46,7 @@ const series = sessions.flatMap(({ date, weightKg, reps }) => {
   const estimated1RM = logEstimate(weightKg, reps);
   return estimated1RM === null ? [] : [{ date, estimated1RM }];
 });</code></pre>
+  <p><a href="https://1rmscore-formula-spread.pages.dev/">Run the formula spread example</a> to compare estimates across rep counts in your browser.</p>
   <p><a href="https://github.com/jiankn/1rmscore-js">Source and issue tracker</a></p>
 </main>
 </body>

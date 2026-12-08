@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare seven one-rep max formulas across repetition counts with a runnable browser example of the 1rmscore npm package.">
+  <title>1RM Formula Spread | 1RM Score JavaScript Example</title>
+  <link rel="canonical" href="https://1rmscore-formula-spread.pages.dev/">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./spread.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="package"><a href="https://www.npmjs.com/package/1rmscore">1rmscore@0.1.0</a></p>
+    <h1>How seven 1RM formulas diverge</h1>
+    <p>Keep the load fixed and change the rep count. Each row shows the lowest, median, and highest estimate across the seven formulas. The range describes disagreement between formulas.</p>
+  </header>
+
+  <form id="controls">
+    <label>Set load <input id="load" type="number" value="100" min="0.01" max="900" step="any" required></label>
+    <label>Unit <select id="unit"><option value="kg">kg</option><option value="lb">lb</option></select></label>
+    <label>Maximum reps <input id="limit" type="number" value="12" min="1" max="30" step="1" required></label>
+    <button type="submit">Compare formulas</button>
+  </form>
+  <p id="summary" role="status">The example loads the published JavaScript module in your browser.</p>
+  <noscript><p>Enable JavaScript to run this example.</p></noscript>
+
+  <div class="table-wrap" id="results" hidden>
+    <table>
+      <caption>1RM estimates by repetition count</caption>
+      <thead><tr><th scope="col">Reps</th><th scope="col">Low</th><th scope="col">Median</th><th scope="col">High</th><th scope="col">Spread</th><th scope="col">Lowest / highest formulas</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <section>
+    <h2>Use the same calculation in a browser module</h2>
+    <pre><code>import { estimate1RM } from 'https://cdn.jsdelivr.net/npm/1rmscore@0.1.0/index.mjs';
+
+const rows = Array.from({ length: 12 }, (_, index) =&gt; {
+  const reps = index + 1;
+  const { low, value, high } = estimate1RM(100, reps, 'kg');
+  return { reps, low, median: value, high };
+});</code></pre>
+    <p>For the full formula breakdown and training percentages for a single set, use the <a href="https://1rmscore.com/">1RM Score calculator</a>.</p>
+    <p><a href="https://github.com/jiankn/1rmscore-js/tree/main/examples/formula-spread">Example source</a> · <a href="https://jiankn.github.io/1rmscore-js/">JavaScript API reference</a></p>
+  </section>
+</main>
+</body>
+</html>
