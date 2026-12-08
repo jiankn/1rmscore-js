@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Call the 1RM Score sample HTTP API to estimate a one-rep max from a completed lifting set. Includes JSON examples, limits, and formula options.">
+  <link rel="canonical" href="https://1rmscore-estimate-api.jiankn.workers.dev/">
+  <title>1RM Score Estimate API</title>
+  <style>
+    body { margin: 0; color: #172621; background: #f6f8f5; font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 46rem; margin: auto; padding: 2rem 1rem; }
+    a { color: #145939; }
+    h1, h2 { line-height: 1.2; }
+    pre { padding: 1rem; overflow: auto; background: #e4eee7; }
+    dt { font-weight: 700; }
+  </style>
+</head>
+<body><main>
+  <h1>1RM Score Estimate API</h1>
+  <p>Request one-rep max estimates as JSON from a completed set. This example wraps <a href="https://www.npmjs.com/package/1rmscore">1rmscore for JavaScript</a> and works without an API key.</p>
+  <p><a href="/v1/estimate?weight=100&amp;reps=5&amp;unit=kg&amp;formula=Epley">Open a sample JSON response</a></p>
+  <h2>Request</h2>
+  <p>Send <code>GET /v1/estimate</code> with the following query parameters.</p>
+  <dl>
+    <dt><code>weight</code></dt><dd>A load above zero and up to 900 kg or 2,000 lb.</dd>
+    <dt><code>reps</code></dt><dd>A whole number from 1 to 30.</dd>
+    <dt><code>unit</code></dt><dd><code>kg</code> (default) or <code>lb</code>. The response uses the same unit.</dd>
+    <dt><code>formula</code></dt><dd>Defaults to Consensus Median. You can also pass Epley, Brzycki, Lombardi, Mayhew, O'Conner, Wathan, or Lander.</dd>
+  </dl>
+  <h2>Response</h2>
+  <p><code>value</code> is the selected estimate. <code>low</code> and <code>high</code> are the minimum and maximum among the seven values in <code>estimates</code>. Invalid sets return HTTP 400 and a JSON <code>error</code>. A completed single returns its original load.</p>
+  <pre><code>const params = new URLSearchParams({
+  weight: '100', reps: '5', unit: 'kg', formula: 'Epley'
+});
+const response = await fetch('/v1/estimate?' + params);
+if (!response.ok) throw new Error('Invalid lifting set');
+const { value, low, high } = await response.json();</code></pre>
+  <p>Use the <a href="https://1rmscore.com/">1RM Score calculator</a> to inspect the result along with the training percentage table. The <a href="https://1rmscore.com/methodology/">1RM Score methodology</a> explains the formulas and the limits of high-repetition estimates.</p>
+  <p>See the <a href="https://github.com/jiankn/1rmscore-js/tree/main/examples/estimate-api">source code</a> to run this API yourself.</p>
+</main></body>
+</html>
