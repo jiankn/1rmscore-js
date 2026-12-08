@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -20,12 +21,31 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: docs
+      - name: Wait for the artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts"
+          for attempt in {1..15}; do
+            if count=$(gh api --method GET "$endpoint" -f name="$PAGES_ARTIFACT" --jq '[.artifacts[] | select(.expired == false)] | length') &&
+              [[ "$count" == 1 ]]; then
+              exit 0
+            fi
+            sleep 4
+          done
+          echo "::error::The uploaded Pages artifact did not become available."
+          exit 1
       - name: Deploy docs
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
